@@ -109,7 +109,7 @@
           <label class="block text-sm font-semibold mt-3 mb-1">Shoulder width (optional, cm)</label>
           <input id="shoulder" type="number" placeholder="e.g. 40" class="w-full border rounded-xl px-3 py-2" />
 
-          <button id="calc" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-xl">Calculate fit</button>
+          <button id="calc" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-xl" onclick="calculate()">Calculate fit</button>
           <p id="msg" class="text-sm text-gray-600 mt-2"></p>
         </div>
 
@@ -201,8 +201,16 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      $("calc").addEventListener("click", calculate);
-      document.getElementById("year").textContent = new Date().getFullYear();
+      try {
+        const btn = $("calc");
+        if (btn) btn.addEventListener("click", calculate);
+        const yEl = document.getElementById("year");
+        if (yEl) yEl.textContent = new Date().getFullYear();
+      } catch (e) {
+        const m = $("msg");
+        if (m) m.textContent = "There was a script error. Please refresh and try again.";
+        console.error(e);
+      }
     });
   </script>
 </body>
